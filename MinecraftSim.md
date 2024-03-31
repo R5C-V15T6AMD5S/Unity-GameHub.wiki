@@ -1,4 +1,4 @@
-Ovo je stranica u kojoj se opisuje tijek implementiranja igrice MinecraftSim, odnosno prikazuju se WBS i PERT dijagram za tu igricu.
+Ovo je stranica u kojoj se opisuje tijek implementiranja igrice MinecraftSim.
 
 # Saznanja
 ## Alat za izradu WBS i PERT dijagrama
