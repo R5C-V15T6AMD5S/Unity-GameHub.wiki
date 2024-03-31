@@ -1,0 +1,1 @@
+Ovo je stranica u kojoj se opisuje tijek implementiranja igrice MinecraftSim, odnosno prikazuju se WBS i PERT dijagram za tu igricu.
