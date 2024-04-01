@@ -1,5 +1,10 @@
 Ovo je stranica u kojoj se opisuje tijek implementiranja igrice MinecraftSim.
 
+# WBS i PERT dijagram
+PERT dijagram:
+![PERT](https://github.com/R5C-V15T6AMD5S/Unity-GameHub/assets/98615170/d236853a-2ac8-4eee-931e-ba4a9983f06c)
+
+
 # Saznanja
 ## Alat za izradu WBS i PERT dijagrama
 Za izradu WBS i PERT dijagrama koristio se alat Canva koji omogućuje neograničeno korištenje raznovrsnih oblika. S obzirom da smo prvo koristili druge alate poput Lucidchart-a, kada smo iskoristili određen broj oblika, alat nam više nije davao mogućnost dodavanja novih oblika, tako da smo morali sve prebaciti u alat koji neće postaviti takva ograničenja i koji je besplatan. Kako biste uštedili vrijeme, možete koristiti alat Canva.
