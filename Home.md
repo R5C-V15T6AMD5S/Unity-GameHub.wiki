@@ -5,7 +5,7 @@ Unity-GameHub je projekt koji je razvijao tim od sedam članova. Cilj projekta b
 Ova jednostavna igra uključuje **Singleplayer** i **Multiplayer** način igre. Singleplayer sadrži levele sa različitim težinama i objectives. Za Singleplayer, cilj levela je da korisnik pokuša predočiti riječ koja mu je zadana, npr. auto, cestu, stablo itd.. Također se tu nalazi **AI bot** koji pokušava pogoditi što korisnik crta te na taj način implementirati strojno učenje. Za Multiplayer, korisnici koji su na istoj mreži mogu povezati preko **"lobby-a"** te tako međusobno odabrati riječi i ostali igrači pokušavaju što brže pogoditi riječ. Uz brži odgovor, dobije se i veći broj bodova. Moguće postavke koje bi vlasnik lobby-a mogao postaviti: broj igrača, težinu riječi, broj pogođenih riječi za pobjedu i sl..
 
 ## MinecraftSim
-Insert your deescription here!
+Simulacija popularnog Minecrafta koja će sadržavati osnovne funkcionalnosti Minecrafta poput: **generacije blokova**, **proceduralno generiranih terena**, **izmjena ciklusa vremena**, **različite vrste blokova i itema**, **mobove**, **igrača sa svojim značajkama (zdravlje, glad, inventory)**, **PVE** i **PVP**. U planu je uz singleplayer, uključiti i multiplayer zasnovan na localhostu (po mogućnosti i na serveru). Osim što će simulirati Minecraft, u planu je dodati dodatne značajke koje će ovu igricu napraviti posebnim iskustvom, a ne samo jeftinu kopiju Minecrafta. Time se zapravo namjerava napraviti fan-service (hint: _Herobrine_).
 
 ## Vampire Survival
 Insert your deescription here!
