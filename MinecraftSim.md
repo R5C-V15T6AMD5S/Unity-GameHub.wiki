@@ -45,7 +45,7 @@ Programska implementacija:
 ![domain_warping](https://github.com/R5C-V15T6AMD5S/Unity-GameHub/assets/98615170/9145a9f4-76c6-41ec-8256-b00d64dbe7ca)
 
 ## Kreiranje igrača
-Kao 3D model igrača koristili smo već gotov model s web stranice[KenneyAssets](https://kenney.nl/assets), koju smo uz pomoć Blender-a i Mixamo prilagodili našim potrebama. 
+Kao 3D model igrača koristili smo već gotov model s web stranice [KenneyAssets](https://kenney.nl/assets), koju smo uz pomoć Blender-a i Mixamo prilagodili našim potrebama. 
 ![3DModelIgrača](https://github.com/R5C-V15T6AMD5S/Unity-GameHub/assets/94178688/3c15128d-2100-40a2-b075-1bee0adbd6ca)
 
 ## Inventory sustav
