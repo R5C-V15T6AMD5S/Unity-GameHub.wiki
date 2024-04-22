@@ -8,7 +8,7 @@ Kao prije navedeno, imamo inkrementalni razvoj programskog proizvoda. Pošto nem
 
 ## Dokumentacija
 
-Sa pravilima Rapidnog modela, dokumentacija postoji no svedena je na nužnosti i najbitnije stavke. Za globalno poznate stavke, grupa je, no za svaku igru posebnu je stvorena stranica gdje se objašnjavaju zaduženja, problemi i detaljnije opisani kodovi i funkcije.
+Sa pravilima Rapidnog modela, dokumentacija postoji no svedena je na nužnosti i najbitnije stavke. Za globalno poznate stavke, grupa je zajedno pisala i dokumentirala, no za svaku igru posebnu je stvorena stranica gdje se objašnjavaju zaduženja, problemi i detaljnije opisani kodovi i funkcije.
 
 ## Tipovi komunikacije
 
