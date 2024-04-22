@@ -5,5 +5,4 @@ WBS dijagram:
 
 PERT dijagram:
 
-
 ![PERT_Final](https://github.com/R5C-V15T6AMD5S/Unity-GameHub/assets/91406500/613c394d-9ff9-41d8-9c9e-0365b69ac700)
