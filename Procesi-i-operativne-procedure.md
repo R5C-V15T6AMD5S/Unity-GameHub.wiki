@@ -1,6 +1,6 @@
 ## Rapidni model + Kanban
 
-Na temelju toka našeg projekta, koristimo Rapidni model procesa razvoja kojemu je svojstvo okruženje s naglim i brzim promjenama s obzirom da u samom početku nije razrađena detaljna specifikacija zahtjeva. To je pokazatelj brzog razvoja korisnog programskog proizvoda u kojem timovi specificirani za pojedinu igru tijekom razvoja mogu neplanski dodavati dodatne značajke. Odabrani model nas najbolje opisuje zbog: inkrementalnog razvoja, čestim isporukama malih paketa (u obliku commit-s i pull request-a), dokumentacije svedene na nužnosti, česte integracije sustava, fleksibilnosti na promjenama i česte neformalne komunikacije.
+Na temelju toka našeg projekta, koristimo Rapidni model procesa razvoja kojemu je svojstvo okruženje s naglim i brzim promjenama s obzirom da u samom početku nije razrađena detaljna specifikacija zahtjeva. To je pokazatelj brzog razvoja korisnog programskog proizvoda u kojem timovi specificirani za pojedinu igru tijekom razvoja mogu neplanski dodavati dodatne značajke. Odabrani model nas najbolje opisuje zbog: inkrementalnog razvoja, čestim isporukama malih paketa (u obliku commit-s i pull request-a), dokumentacije svedene na nužnosti, česte integracije sustava, fleksibilnosti na promjenama i česte neformalne komunikacije. Kanban se koristi kao template u Projects tabu gdje kolege mogu vidjeti dodjeljene Issue-s te upravljat s njima na način da ih premještaju u tabove za: Backlog, Ready, In progress, In review i Done.
 
 ## Inkrementalni razvoj
 
