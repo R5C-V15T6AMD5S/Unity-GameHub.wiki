@@ -1,14 +1,14 @@
-Sažetak
+# Sažetak
 Unity-GameHub je projekt koji smo razvijali kao tim od sedam članova. Cilj projekta bio je stvoriti jednostavan, ali učinkovit game launcher unutar Unity Engine-a, koji bi omogućio korisnicima brz i jednostavan pristup nekoliko igara. Počeli smo s detaljnim planiranjem projekta (WBS i PERT dijagrami), identificirajući ključne značajke i funkcionalnosti koje želimo implementirati. Zatim smo podijelili zadatke među članovima tima i započeli s implementacijom. Svaki tim se podijelio i radio na jednoj od tri dole navedene igre.
 
-Sketch 'n' Guess
-Ova jednostavna igra uključuje Singleplayer i Multiplayer način igre. Singleplayer sadrži levele sa različitim težinama i objectives. Za Singleplayer, cilj levela je da korisnik pokuša predočiti riječ koja mu je zadana, npr. auto, cestu, stablo itd.. Također se tu nalazi AI bot koji pokušava pogoditi što korisnik crta te na taj način implementirati strojno učenje. Za Multiplayer, korisnici koji su na istoj mreži mogu povezati preko "lobby-a" te tako međusobno odabrati riječi i ostali igrači pokušavaju što brže pogoditi riječ. Uz brži odgovor, dobije se i veći broj bodova. Moguće postavke koje bi vlasnik lobby-a mogao postaviti: broj igrača, težinu riječi, broj pogođenih riječi za pobjedu i sl..
+## Sketch 'n' Guess
+Ova jednostavna igra uključuje **Singleplayer** i **Multiplayer** način igre. Singleplayer sadrži levele sa različitim težinama i objectives. Za Singleplayer, cilj levela je da korisnik pokuša predočiti riječ koja mu je zadana, npr. auto, cestu, stablo itd.. Također se tu nalazi **AI bot** koji pokušava pogoditi što korisnik crta te na taj način implementirati strojno učenje. Za Multiplayer, korisnici koji su na istoj mreži mogu povezati preko **"lobby-a"** te tako međusobno odabrati riječi i ostali igrači pokušavaju što brže pogoditi riječ. Uz brži odgovor, dobije se i veći broj bodova. Moguće postavke koje bi vlasnik lobby-a mogao postaviti: broj igrača, težinu riječi, broj pogođenih riječi za pobjedu i sl..
 
-MinecraftSim
+## MinecraftSim
 Insert your deescription here!
 
-Vampire Survival
+## Vampire Survival
 Insert your deescription here!
 
-Detalji grupe
+# Detalji grupe
 Kao grupa, svaki tim je radio na zasebnom projektu. Svaka podigra je imala svoje Issue-s i Milestone-se, koje se su spajale preko Project-a (tipa Kanban). Grupa se nalazila svake subote (vrijeme se mijenjalo zbog obaveza) te je razgovor bio temeljen na: novim idejama, problemima na koje smo naišli, itd.. Koristili smo WhatsApp i Discord za komunikaciju
