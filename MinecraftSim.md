@@ -1,5 +1,8 @@
 Ovo je stranica u kojoj se opisuje tijek implementiranja igrice MinecraftSim.
 
+# Zaduženja
+Denis Ibiši: Izrada MinecraftSim generacije svijeta, komunikacija s ostalim članovima drugih timova u vidu držanja određenih smjernica, pomoć pri izradi potrebne dokumentacije cijelog tima, suradnja s kolegom Viljušićem
+
 # WBS i PERT dijagram
 WBS dijagram:
 ![WBS](https://github.com/R5C-V15T6AMD5S/Unity-GameHub/assets/94178688/96acaefd-85b2-4f65-b445-017022872ca4)
