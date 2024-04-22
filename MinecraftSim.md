@@ -50,11 +50,13 @@ Kao 3D model igrača koristili smo već gotov model s web stranice[KenneyAssets]
 
 ## Inventory sustav
 Inventory sustav je implementiran pomoću kanve koja se sastoji od dva dijela: Glavnog inventory-ja i Trake s alatima (Toolbar-a). Tijekom igre, prikazana je Traka s alatima, dok se glavni inventar prikaže pritiskom na tipku E. Glavni inventar ima 21 pretinac, dok Traka s alatima ima 7 pretinaca. Inventar može sadržavati predmete koji se mogu slagati ovisno o njihovoj uporabi.
+
 Za sada postoje četiri vrste predmeta koje se mogu pohraniti, no tijekom daljnjeg razvoja igre planiramo dodati još predmeta. Unity nudi vlastite događaje za povlačenje i ispuštanje (drag and drop), koji se izvode pomoću rešetke (grid-a). Svaki pretinac je smješten unutar svoje rešetke te se promjena položaja predmeta izvršava promjenom roditeljskog pretinca.
 Budući da do sada nismo stigli implementirati ostale funkcionalnosti za igrača poput kopanja i postavljanja blokova, dodali smo demo skriptu. Za realizaciju demo skripte, koristili smo funkcionalnost gumba kako bismo omogućili stvaranje i korištenje predmeta unutar igre.
 ![Inventory](https://github.com/R5C-V15T6AMD5S/Unity-GameHub/assets/94178688/d3fdd9ea-0944-4e16-b2d7-d9c14a8a73e5)
 
 ## Zdravlje igrača
 Zdravlje igrača, baš poput inventara, implementirano je pomoću kanve. Unity pruža komponentu slider koja se automatski prilagođava minimalnoj i maksimalnoj vrijednosti, mijenjajući položaj samog klizača. Kako bi se poboljšao vizualni dojam health bara, koristili smo gradijent. Kada igrač ima malo zdravlja, health bar je prikazan crvenom bojom, dok je pri punom zdravlju prikazan zelenom bojom.
+
 ![HealthBar](https://github.com/R5C-V15T6AMD5S/Unity-GameHub/assets/94178688/8cc3819a-5d48-4ec0-bea3-f2d2dc87481c)
 
