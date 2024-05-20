@@ -44,6 +44,26 @@ Programska implementacija:
 **Temelj Domain Warping-a je dodavanje određenog offset-a poziciji (x i z) bloka pomoću Perlinovog šuma.**
 ![domain_warping](https://github.com/R5C-V15T6AMD5S/Unity-GameHub/assets/98615170/9145a9f4-76c6-41ec-8256-b00d64dbe7ca)
 
+### Dodavanje drveća
+Drveće se dodaje u pojedinom chunku na temelju toga je li za poziciju bloka u chunku generiran šum čija je vrijednost lokalni maksimum. Time se zapravo dobiva nasumično kreiranje drveća. Kako bi se slikovito prikazala ideja, priložena je i slika:
+
+![sum u chunku](https://github.com/R5C-V15T6AMD5S/Unity-GameHub/assets/98615170/b0eb4402-b827-4dbf-8eb1-51c1fd235819)
+
+Naime, najbitnije je stvoriti 2D polje float vrijednosti, te svaka pozicija unutar 2D polja predstavlja pojedini blok. Za svaku poziciju se generira slučajan šum koji će se onda uspoređivati sa svojim susjedima. Isječak koda u kojem se generira šum za svaku poziciju:
+
+![generacija_suma_za_svaku_poziciju](https://github.com/R5C-V15T6AMD5S/Unity-GameHub/assets/98615170/da5f5f47-801a-48f7-b55a-7ff8e450553b)
+
+Isječak koda u kojem se provjerava šum svake pozicije sa svojim susjedima:
+
+![provjera_susjeda](https://github.com/R5C-V15T6AMD5S/Unity-GameHub/assets/98615170/51c58b47-162c-4eda-ad53-d77b813fe81d)
+
+Naime, može se vidjeti da se ne provjeravaju sve pozicije unutar chunka. Uzima se korak vrijednosti 2 koji označava udaljenost od ruba samog chunka. Razlog tome je da se često blokovi generiraju na rubovima chunkova, te se onda lišća drveća preklapaju s drugim drvećem, odnosno prolaze kroz njih, ali se isto tako mogu pojaviti i spojena drveća (dvostruka). Slika koja to prikazuje: 
+
+
+![mc2stabla](https://github.com/R5C-V15T6AMD5S/Unity-GameHub/assets/98615170/b698a276-eed2-48e3-b336-f66a0ed177cb)
+
+
+
 ## Kreiranje igrača
 Kao 3D model igrača koristili smo već gotov model s web stranice [KenneyAssets](https://kenney.nl/assets), koju smo uz pomoć Blender-a i Mixamo prilagodili našim potrebama. 
 ![3DModelIgrača](https://github.com/R5C-V15T6AMD5S/Unity-GameHub/assets/94178688/3c15128d-2100-40a2-b075-1bee0adbd6ca)
