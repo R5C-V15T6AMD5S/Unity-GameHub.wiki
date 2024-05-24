@@ -80,3 +80,55 @@ Zdravlje igrača, baš poput inventory-ja, implementirano je pomoću kanve. Unit
 
 ![HealthBar](https://github.com/R5C-V15T6AMD5S/Unity-GameHub/assets/94178688/8cc3819a-5d48-4ec0-bea3-f2d2dc87481c)
 
+## Profiliranje koda
+Unity sadrži ugrađeni alat naziva "Profiling Window" koji pruža podatke o performansama igre. Za "hvatanje" preciznih podataka o performansi igre u svakom frame-u. Hvatanje podataka o performansi igre unutar Unity Editora se ne preporuča s obzirom da će sam editor utjecati na performanse igre, što će rezultirati da podaci neće biti precizni. Stoga, potrebno je napraviti Development build igre. Postavke koje je potrebno omogućiti su vidljive na sljedećoj slici:
+
+![Development_build](https://github.com/R5C-V15T6AMD5S/Unity-GameHub/assets/98615170/ce64e25a-72a0-4eda-acba-96071c3e1074)
+
+Kratkim igranjem, ulovljeni su razni podaci o samoj performansi igre. Na sljedećoj slici su vidljive performanse kroz 2000 frame-ova:
+
+![cijelo_vr](https://github.com/R5C-V15T6AMD5S/Unity-GameHub/assets/98615170/31a916f8-62bc-4711-a0b0-71793aa1cc14)
+
+Kratkim pogledom, može se shvatiti da su performanse prilično dobre, uz većinom konstantan frame rate koji se održava na cca. 60 FPS, što znači da svaki frame traje cca 16.6ms. Sljedeće, potrebno je analizirat manju skupinu frame-ova kako bi bilo preglednije. Na sljedećoj slici se može vidjeti skup od 300 frame-ova, te sam profiler u cijelosti.
+
+![profiler_početak](https://github.com/R5C-V15T6AMD5S/Unity-GameHub/assets/98615170/4a8d468e-3a8c-41f2-99e5-0f3ce7408c23)
+
+Kao što se može vidjeti na grafu nacrtanom unutar sekcije CPU Usage, većinu vremena unutar frame-a čini VSync, te se prilikom analize performansi preporuča isključivanje VSynca, s obzirom da se on koristi za sinkronizaciju frame rate-a sa refresh rate-om monitora, te nije rezultat propusta developera. Graf bez VSync-a: 
+
+![bez_vsynca](https://github.com/R5C-V15T6AMD5S/Unity-GameHub/assets/98615170/ee4d368f-f3fe-4044-bc52-5b65ca8e7801)
+
+Iz priloženog, može se vidjeti da Animacije, GarbageCollector, Global Illumination i UI nisu zahtjevni za performanse, te se klikom na njihovu boju ikone (isto kao i za VSync), mogu isključiti iz prikaza. Jedan od razloga zašto GarbageCollector nije imao puno utjecaja na performanse u igrici je Object Polling koji je implementiran u samoj igrici - tom metodom se smanjuje uništavanje objekata, a upravo je uništavanje objekata zadatak GarbageCollector-a.
+
+Prikaz bez slabo utjecajnih parametara:
+
+![bez_slabo_utjecajnih_parametara](https://github.com/R5C-V15T6AMD5S/Unity-GameHub/assets/98615170/9fbee968-23b1-40ac-bc69-e53f85736e72)
+
+Iz ovih podataka, ali i klikom na pojedini frame (u kojem detaljno piše koliko je koja sekcija trajala), može se primjetiti da se skripte najduže izvršavaju. S obzirom da se piše mnogo skripti za izradu igrice, može se zaključiti da bi tu mogao ležati problem ukoliko postoje problemi s performansama. Isto tako, mogu se vidjeti pojedini kratki ekstremi (spikeovi) te je bitno identificirati što je dovelo do toga. 
+
+S obzirom da su skripte najzahtjevnije, može se krenuti u njihovu analizu. U donjem dijelu alata, pod Overview, mogu se vidjeti razne funkcije koje imaju različiti utjecaj na duljinu vremena pojedinog frame-a. U tu svrhu, najbolje ih je sortirati po trajanju vremena u padajućem redoslijedu. Na sljedećoj slici mogu se vidjeti te funkcije.
+
+![prikaz_najzahtjevnije_funkcije](https://github.com/R5C-V15T6AMD5S/Unity-GameHub/assets/98615170/58114e79-80b4-40e7-be39-f4e31305b427)
+
+PlayerLoop funkcija se može preskočiti s obzirom da on obuhvaća sve funkcije. Može se vidjeti da TimeUpdate.WaitForLastPresentationAndUpdateTime zauzima najviše vremena, te klikom na njega se označuje na grafu VSync, što znači da ga se isto tako može preskočiti. Sljedeća najznačajnija funkcija je PostLateUpdate.FinishFrameRendering. Na sljedećoj slici može se vidjeti na što sve utječe:
+
+![PostLateUpdate](https://github.com/R5C-V15T6AMD5S/Unity-GameHub/assets/98615170/3fbbc4d5-4e00-468a-b763-c655f114d44e)
+
+Može se vidjeti da InI_UniversalRenderTotal funkcija najviše utječe na renderiranje i skripte. Kako bi se bolje analizirao tijek funkcije potrebno je prijeći u Timeline model koji je vidljiv na sljedećoj slici:
+
+![timeline](https://github.com/R5C-V15T6AMD5S/Unity-GameHub/assets/98615170/0a55f0bd-ece6-4d38-b27e-c339522016af)
+
+Naime, u ovoj slici može se još bolje predočiti koliko VSync doprinosi frame-u da traje 16.4ms (žuti dio). Najistaknutiji dio je svakako PostLateUpdate.FinishFrameRendering. Malo boljom analizom funkcija koje se pozivaju, može se vidjeti da su to zapravo funkcije na koje programeri nemaju veliku utjecaj. To je faza u kojoj objekti ažuriraju svoje stanje, u kojoj se kamera postavlja ili se prate određeni ciljevi, odnosno to je završna faza prije samog renderiranja. U sljedećem videozapisu je vidljiva detaljnija analiza pozvanih funkcija.
+
+https://github.com/R5C-V15T6AMD5S/Unity-GameHub/assets/98615170/fae0d6d5-d67a-4101-8432-8a8481f34a14
+
+Kako je vidljivo, na ovaj dio se ne može previše utjecati promjenom koda, niti je to potrebno. Sljedeći poziv funkcije koji je zahtjevan je PostLateUpdate.PlayerSendFrameComplete. Pogledom na sljedeću sliku: 
+
+![fizika](https://github.com/R5C-V15T6AMD5S/Unity-GameHub/assets/98615170/9d3807c2-66fa-4eeb-a0fe-abdeccb6a946)
+
+Može se uočiti da se tu stvaraju novi potrebni chunkovi s obzirom da se poziva World.ChunkCreationCoroutine(), te se nakon toga poziva GameObject.Activate, a to se u programu poziva unutar klase WorldRenderer, unutar funkcije RenderChunk. S obzirom na to da je taj proces zahtjevan samo 1.1ms, isto tako se može shvatiti kao dobrom performansom.
+
+Problem koji je trenutno uočen je kopanje blokova. Sama funkcionalnost radi, međutim analizom je zaključeno da je vremenski intenzivno. Na sljedećoj slici vidljiv je rezultat brzog kopanja nekoliko blokova kroz par sekundi:
+
+![ViljaProblem](https://github.com/R5C-V15T6AMD5S/Unity-GameHub/assets/98615170/bf008d45-8410-4e1b-a27b-042f9ca1eb2b)
+
+Više o samom profiliranju u Unity-ju: https://learn.unity.com/tutorial/diagnosing-performance-problems-2019-3?signup=true#648abf6eedbc2a6ad72aff18
