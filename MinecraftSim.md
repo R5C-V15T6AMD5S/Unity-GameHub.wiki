@@ -132,3 +132,14 @@ Problem koji je trenutno uočen je kopanje blokova. Sama funkcionalnost radi, me
 ![ViljaProblem](https://github.com/R5C-V15T6AMD5S/Unity-GameHub/assets/98615170/bf008d45-8410-4e1b-a27b-042f9ca1eb2b)
 
 Više o samom profiliranju u Unity-ju: https://learn.unity.com/tutorial/diagnosing-performance-problems-2019-3?signup=true#648abf6eedbc2a6ad72aff18
+
+## Objektno orijentirane metrike i analiza koda
+Za analizu koda, a posebice ciklomatsku složenost i broj linija koda, korišten je alat SourceMonitor. Na sljedećoj slici vidljivi su neki parametri koji su izračunati nakon analize MinecraftSim projekta uz ovaj alat:
+
+![SourceMonitor](https://github.com/R5C-V15T6AMD5S/Unity-GameHub/assets/98615170/1a4ed6c0-bcc0-4701-92d1-2e4801a1c11b)
+
+Iz priloženog se mogu vidjeti razni parametri za cijeli projekt, ali i svaku datoteku zasebno. Iz slike se može vidjeti da projekt nema dokumentacijskih komentara što bi se definitivno trebalo popraviti. Isto tako, jedna od svakako bitnijih metrika je ciklomatska složenost koja je u prosjeku prilično niska. Nekoliko datoteka se približavaju granici od 10, što bi se moglo smanjiti. Isto tako, može se vidjeti da neke klase sadrže malo višu maksimalnu dubinu ugniježđenja koja raste svakom ugniježđenom kontrolnom strukturom (grananje, petlje) koja može biti razlog za nečitak kod. Kako bi probali smanjiti maksimalnu ciklomatsku složenost BlockHelper klase, potrebno je dvostrukim klikom na nju dobiti dodatne informacije koja funkcija to uzrokuje. Na sljedećoj slici je to vidljivo:
+
+![Prikaz_metode](https://github.com/R5C-V15T6AMD5S/Unity-GameHub/assets/98615170/5adedc00-e3b2-4b13-bf22-29539091ca82)
+
+Kao što je vidljivo, prikazane su najsloženije metode, a najveću ciklomatsku složenost ima GetMeshData koja je ujedno i najsloženija metoda. Isto tako, može se vidjeti da je GetFaceVertices najpozvanija metoda tako da ima veliku važnost u svojem brzom izvršavanju, odnosno vrijedilo bi ju optimizirati ukoliko je potrebno.
