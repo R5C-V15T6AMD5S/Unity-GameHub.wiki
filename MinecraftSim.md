@@ -143,3 +143,8 @@ Iz priloženog se mogu vidjeti razni parametri za cijeli projekt, ali i svaku da
 ![Prikaz_metode](https://github.com/R5C-V15T6AMD5S/Unity-GameHub/assets/98615170/5adedc00-e3b2-4b13-bf22-29539091ca82)
 
 Kao što je vidljivo, prikazane su najsloženije metode, a najveću ciklomatsku složenost ima GetMeshData koja je ujedno i najsloženija metoda. Isto tako, može se vidjeti da je GetFaceVertices najpozvanija metoda tako da ima veliku važnost u svojem brzom izvršavanju, odnosno vrijedilo bi ju optimizirati ukoliko je potrebno.
+Izvlačenjem dvije funkcije iz GetMeshData funkcije, uspješno je smanjena njegova ciklomatska složenost. Na sljedećoj slici je to vidljivo:
+
+![ciklo_slozenost](https://github.com/R5C-V15T6AMD5S/Unity-GameHub/assets/98615170/46ac5473-1320-4163-8473-70f016c66b83)
+
+S obzirom na prirodu GetFaceVertices metode, nju nije moguće pojednostaviti. 
