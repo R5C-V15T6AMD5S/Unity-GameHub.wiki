@@ -148,3 +148,9 @@ Izvlačenjem dvije funkcije iz GetMeshData funkcije, uspješno je smanjena njego
 ![ciklo_slozenost](https://github.com/R5C-V15T6AMD5S/Unity-GameHub/assets/98615170/46ac5473-1320-4163-8473-70f016c66b83)
 
 S obzirom na prirodu GetFaceVertices metode, nju nije moguće pojednostaviti. 
+
+Za preostale detalje poput "Depth of Inheritance" i "Class Coupling" potrebno je analizu provesti preko npr. Visual Studio Communityja. Na sljedećoj slici je analiza preko VSS-a:
+
+![vss_metrics](https://github.com/R5C-V15T6AMD5S/Unity-GameHub/assets/98615170/a942ca06-ed8c-4579-ac72-3795cbe0863f)
+
+Naime, ciklomatska složenost je već provjerena i u normalnim granicama je. Isto tako, može se vidjeti da je indeks održivosti dobar za sve klase, s obzirom da dobra održivost počinje od vrijednosti 20, a najmanji indeks održivosti u projektu je 59. Međutim, postoje klase koje prelaze vrijednost 2 na temelju "Depth of Inheritance" parametra. Čak, većina klasa ima vrijednost 5-6 što bi značilo da je kod težak za održavati jer se funkcionalnosti nasljeđuju iz više klasa. Isto tako, što se tiče "Class Coupling" parametra, može se vidjeti da kod ponekih klasa postoji velika povezanost s drugim klasama. Klasa koja ima najveću povezanost (ovisnost) je World s obzirom da koristi mnoge druge klase kako bi se generirao svijet. Prema Microsoftu: https://learn.microsoft.com/en-us/visualstudio/code-quality/code-metrics-class-coupling?view=vs-2022, sve iznad vrijednosti 9 je teško za održavati i ponovno iskoristiti, tako da bi se trebala napraviti poboljšanja u vezi uparenosti klasa. Što se tiče broja linija koda, većina metoda sadrži manje od 20 linija koda, međutim postoje i metode koje sadrže više od 20 linija koda, većinom 1-2 metode po klasi.
