@@ -1,7 +1,9 @@
 Na ovoj stranici možete vidjeti tijek i razvoj igre Sketch 'n' Guess.
 
 # Zaduženja
-**_Luka Capan_**: kreiranje start menu-a i opcija, mape i multipalyer-a. Održavanje sastanaka sa ostalim članovima grupe i timova (drugih igara). Dodatna pomoć u kreiranju dokumentacije (wiki-a) cijelog tima i vlastite igre. Svakodnevna suradnja s kolegama Borisom Trifunovićem i Vedranom Šetitom. 
+**_Luka Capan_**: kreiranje start menu-a, njezinih opcija, mape i Multiplayer-a. Održavanje sastanaka s ostalim članovima grupe i timova (drugih igara). Dodatna pomoć u kreiranju dokumentacije (wiki-a) cijelog tima i vlastite igre. Svakodnevna suradnja s kolegama Borisom Trifunovićem i Vedranom Šetitom. 
+**_Vedran Šetit_**: algoritam s pomoću kojeg AI (bot) pogađa što je korisnik htio nacrtati. Napisao specifikaciju zahtjeva koja se nalazi u svojoj grani. Imao suradnju s kolegama Lukom Capanom i Borisom Trifunovićem.
+**_Boris Trifunović_**: rad na mapi i funkciji crtanja u Singleplayer modu. Radio dodatne funkcije u multiplayer modu. Radio na dokumentiranju  i učestala komunikacija s kolegama Lukom Capanom i Vedranom Šetitom.
 
 # WBS dijagram
 ![Projekt PI - S G_Real](https://github.com/R5C-V15T6AMD5S/Unity-GameHub/assets/91406500/59ee6efe-1d26-48e0-ad84-bde88bd8f1cf)
