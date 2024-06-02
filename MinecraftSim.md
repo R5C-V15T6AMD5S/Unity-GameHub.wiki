@@ -80,6 +80,32 @@ Zdravlje igrača, baš poput inventory-ja, implementirano je pomoću kanve. Unit
 
 ![HealthBar](https://github.com/R5C-V15T6AMD5S/Unity-GameHub/assets/94178688/8cc3819a-5d48-4ec0-bea3-f2d2dc87481c)
 
+## Implementacije funkcije kopanja
+Kopanje blokova je jedna od osnovnih aktivnosti koja omogućava igračima izgradnju struktura i istraživanje svijeta. Kopanje je implementirano tako da kada igrač klikne na lijevu tipku miša, pozove se metoda za kopanje blokova. Metoda funkcionira na sljedeći način:
+
+1. Dohvaćanje Bloka: Pomoću zrake pogleda igrača dohvaća se blok na koji igrač želi utjecati.
+2. Promjena Tipa Bloka: Nakon što je pozicija bloka dohvaćena, tip bloka se mijenja u "Nothing".
+3. Ažuriranje Chunka: Na kraju se ažurira chunk, što rezultira nestajanjem tog bloka.
+
+```c#
+// Metoda za kopanje blokova
+    private void HandleMouseClick()
+    {
+        Ray playerRay = new Ray(mainCamera.transform.position, mainCamera.transform.forward);
+        RaycastHit hit;
+        if (Physics.Raycast(playerRay, out hit, interactionRayLength, groundMask))
+        {
+            ModifyTerrain(hit);
+        }
+    }
+
+    private void ModifyTerrain(RaycastHit hit)
+    {
+        world.SetBlock(hit, BlockType.Air);
+    }
+
+```
+
 ## Profiliranje koda
 Unity sadrži ugrađeni alat naziva "Profiling Window" koji pruža podatke o performansama igre. Za "hvatanje" preciznih podataka o performansi igre u svakom frame-u. Hvatanje podataka o performansi igre unutar Unity Editora se ne preporuča s obzirom da će sam editor utjecati na performanse igre, što će rezultirati da podaci neće biti precizni. Stoga, potrebno je napraviti Development build igre. Postavke koje je potrebno omogućiti su vidljive na sljedećoj slici:
 
