@@ -178,10 +178,11 @@ Kako bismo igricu učinili zanimljivijom, dodali smo funkcionalnost dodavanja bl
 
 ## Implementacija štete pada
 Kako bismo promijenili način smanjivanja zdravlja igrača kada pritisne tipku "space", morali smo napraviti izmjene. Započeli smo promjene uvođenjem štete kada igrač padne s veće visine. Metoda funkcionira na način da provjerava da li igrač pada, i u slučaju pada, dohvaća se njegova posljednja pozicija kada je bio na tlu. Zatim se mjeri visina pada dok ne dotakne tlo. Kada se igrač vrati na tlo, ako je visina pada veća od 10, računa se šteta i mijenja se stanje zdravlja igrača.
+
 ```c#
 private void Update()
     {
-        // Pracenje pada
+        // Praæenje pada
         if (transform.position.y < previousYPosition)
         {
             if (!isFalling)
@@ -206,7 +207,8 @@ private void Update()
 
         // Ažuriranje prethodne Y pozicije
         previousYPosition = transform.position.y;
-    }```
+    }
+```
 
 ## Profiliranje koda
 Unity sadrži ugrađeni alat naziva "Profiling Window" koji pruža podatke o performansama igre. Za "hvatanje" preciznih podataka o performansi igre u svakom frame-u. Hvatanje podataka o performansi igre unutar Unity Editora se ne preporuča s obzirom da će sam editor utjecati na performanse igre, što će rezultirati da podaci neće biti precizni. Stoga, potrebno je napraviti Development build igre. Postavke koje je potrebno omogućiti su vidljive na sljedećoj slici:
