@@ -173,7 +173,40 @@ private Vector3Int GetAdjacentBlockPos(RaycastHit hit)
         return Vector3Int.RoundToInt(adjacentBlockPos);
     }
 ```
+## Povezivanje dodavanja blokova sa inventory-jem
+Kako bismo igricu učinili zanimljivijom, dodali smo funkcionalnost dodavanja blokova ovisno o trenutnom slotu u inventaru. Funkcionalnost je postignuta tako da se poziva metoda koja dohvaća trenutno odabrani slot i vraća tip bloka. Također, dodali smo još 15 novih vrsta blokova, kao što su cigle, pijesak, snijeg, itd.
 
+## Implementacija štete pada
+Kako bismo promijenili način smanjivanja zdravlja igrača kada pritisne tipku "space", morali smo napraviti izmjene. Započeli smo promjene uvođenjem štete kada igrač padne s veće visine. Metoda funkcionira na način da provjerava da li igrač pada, i u slučaju pada, dohvaća se njegova posljednja pozicija kada je bio na tlu. Zatim se mjeri visina pada dok ne dotakne tlo. Kada se igrač vrati na tlo, ako je visina pada veća od 10, računa se šteta i mijenja se stanje zdravlja igrača.
+```c#
+private void Update()
+    {
+        // Pracenje pada
+        if (transform.position.y < previousYPosition)
+        {
+            if (!isFalling)
+            {
+                isFalling = true;
+                startFallHeight = previousYPosition;
+            }
+        }
+        else
+        {
+            if (isFalling)
+            {
+                isFalling = false;
+                float fallDistance = startFallHeight - transform.position.y;
+                if (fallDistance > fallThreshold)
+                {
+                    int fallDamage = Mathf.FloorToInt((fallDistance - fallThreshold) * damageMultiplier);
+                    TakeDamage(fallDamage);
+                }
+            }
+        }
+
+        // Ažuriranje prethodne Y pozicije
+        previousYPosition = transform.position.y;
+    }```
 
 ## Profiliranje koda
 Unity sadrži ugrađeni alat naziva "Profiling Window" koji pruža podatke o performansama igre. Za "hvatanje" preciznih podataka o performansi igre u svakom frame-u. Hvatanje podataka o performansi igre unutar Unity Editora se ne preporuča s obzirom da će sam editor utjecati na performanse igre, što će rezultirati da podaci neće biti precizni. Stoga, potrebno je napraviti Development build igre. Postavke koje je potrebno omogućiti su vidljive na sljedećoj slici:
