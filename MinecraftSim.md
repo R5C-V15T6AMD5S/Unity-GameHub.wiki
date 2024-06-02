@@ -105,6 +105,75 @@ Kopanje blokova je jedna od osnovnih aktivnosti koja omogućava igračima izgrad
     }
 
 ```
+Prilikom kopanja pojavili su se neki nepredviđeni bugovi, kao što je nestajanje strane blokova prilikom kopanja na kraju chunkova. Naime, kada bi se iskopao blok na kraju chunka, susjedni chunk se ne bi ažurirao, te se jedna strana bloka nije prikazivala. Problem je riješen tako da se provjerava nalazi li se blok na kraju chunka, i ako se nalazi, ažurira se susjedni chunk.
+
+```c#
+if(Chunk.IsOnTheEdge(chunk.ChunkData, pos))
+        {
+            List<ChunkData> neighbourDataList = Chunk.GetEdgeNeighbourChunk(chunk.ChunkData, pos);
+            foreach(var neighbourData in neighbourDataList)
+            {
+                //neighbourData.modifiedByThePlayer = true;
+                ChunkRenderer chunkToUpdate = WorldDataHelper.GetChunk(neighbourData.worldReference, neighbourData.worldPosition);
+                if (chunkToUpdate != null)
+                    chunkToUpdate.UpdateChunk();
+            }
+        }
+```
+Sljedeći bug na koji sam naišao bio je problem kopanja prema dolje. Kada bi se kopalo prema dolje, nakon nekog vremena igrač bi propao kroz svijet. Problem je nastajao jer se chunkovi nisu stvarali na odgovarajućim pozicijama. Problem je riješen tako što smo prilagodili Y koordinatu za visinu pozicije svijeta.
+
+```c#
+protected override bool TryHandling(ChunkData chunkData, int x, int y, int z, int surfaceHeightNoise, Vector2Int mapSeedOffset)
+    {
+        if (y < surfaceHeightNoise)
+        {
+            Vector3Int pos = new Vector3Int(x, y - chunkData.worldPosition.y, z);
+            Chunk.SetBlock(chunkData, pos, undergroundBlockType);
+            return true;
+        }
+        return false;
+    }
+```
+
+## Dodavanje blokova
+
+Kao i kod kopanja, dodavanje novih blokova jedna je od osnovnih aktivnosti u Minecraftu. Proces dodavanja novih blokova uključuje sljedeće korake:
+
+1. Dohvaćanje Bloka: Prvo je potrebno dohvatiti blok na koji želimo dodati novi blok.
+2. Izračunavanje Pozicije: Zatim se izračunava pozicija novog bloka ovisno o strani na koju želimo dodati novi blok.
+3. Postavljanje Bloka: Nakon toga se poziva funkcija koja postavlja blok. Ta funkcija prima tri parametra: tip bloka, poziciju i boolean vrijednost kako bi znali gdje trebamo postaviti novi blok.
+
+```c#
+private void HandleMouseClickBuild()
+    {
+        if (inventoryController != null && inventoryController.inventoryUI.activeSelf) return;
+
+        Ray playerRay = new Ray(mainCamera.transform.position, mainCamera.transform.forward);
+        RaycastHit hit;
+        if (Physics.Raycast(playerRay, out hit, interactionRayLength, groundMask))
+        {
+            ModifyTerrain(hit, BlockType.Stone, true);
+        }
+    }
+
+    private void ModifyTerrain(RaycastHit hit, BlockType blockType, bool isBuilding)
+    {
+        world.SetBlock(hit, blockType, isBuilding);
+    }
+```
+
+Metoda za izračun pozicije na kojoj se treba nalaziti novi blok:
+```c#
+private Vector3Int GetAdjacentBlockPos(RaycastHit hit)
+    {
+        Vector3 hitPos = hit.point;
+        Vector3 normal = hit.normal;
+        Vector3 adjacentBlockPos = hitPos + normal * 0.5f;
+
+        return Vector3Int.RoundToInt(adjacentBlockPos);
+    }
+```
+
 
 ## Profiliranje koda
 Unity sadrži ugrađeni alat naziva "Profiling Window" koji pruža podatke o performansama igre. Za "hvatanje" preciznih podataka o performansi igre u svakom frame-u. Hvatanje podataka o performansi igre unutar Unity Editora se ne preporuča s obzirom da će sam editor utjecati na performanse igre, što će rezultirati da podaci neće biti precizni. Stoga, potrebno je napraviti Development build igre. Postavke koje je potrebno omogućiti su vidljive na sljedećoj slici:
