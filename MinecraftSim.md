@@ -162,6 +162,8 @@ private void HandleMouseClickBuild()
     }
 ```
 
+![SlikaKuca](https://github.com/R5C-V15T6AMD5S/Unity-GameHub/assets/94178688/2706233f-ee57-4525-aa4d-e3769005355c)
+
 Metoda za izračun pozicije na kojoj se treba nalaziti novi blok:
 ```c#
 private Vector3Int GetAdjacentBlockPos(RaycastHit hit)
